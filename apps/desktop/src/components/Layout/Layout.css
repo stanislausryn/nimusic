@@ -1,0 +1,66 @@
+.nim-app-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 1fr 90px; /* 90px for player bar */
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: var(--bg-base);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  border-radius: var(--radius-md); /* Windows 11 style rounded corners */
+}
+
+/* Ensure background stretches correctly */
+.nim-app-layout::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--bg-base);
+  z-index: -1;
+}
+
+.nim-main {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(to bottom, var(--bg-surface), var(--bg-base) 300px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-top: 36px; /* Space for title bar */
+  transition: margin-right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-right: 0;
+}
+
+.nim-app-layout.queue-open .nim-main {
+  margin-right: 350px;
+}
+
+/* Base styles for the content area */
+.nim-header {
+  padding: 2rem;
+  position: sticky;
+  top: 0;
+  background: rgba(18, 18, 18, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 10;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.nim-header h1 {
+  font-family: var(--font-display);
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.nim-content {
+  padding: 0 2rem 2rem 2rem;
+  flex-shrink: 0;
+}

@@ -1,0 +1,22 @@
+services:
+  server:
+    image: nimuss/nimusic:latest
+    container_name: nimusic-server
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      - DATABASE_URL=postgres://nimusic:nimusic@localhost:5432/nimusic
+      - REDIS_URL=redis://localhost:6379
+      - JWT_SECRET=${JWT_SECRET}
+      - MUSIC_DIRECTORIES=/music
+      - HOST=0.0.0.0
+    volumes:
+      - nimusic-data:/var/lib/postgresql/data
+      - nimusic-redis:/var/lib/redis
+      - ./data:/app/apps/server/data
+      - ${MUSIC_DIRECTORIES}:/music:ro
+    restart: unless-stopped
+
+volumes:
+  nimusic-data:
+  nimusic-redis:

@@ -1,0 +1,161 @@
+.nim-queue-panel {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  bottom: 90px; /* Leave space for player bar */
+  width: 350px;
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  box-shadow: -8px 0 24px rgba(0,0,0,0.2);
+  z-index: 15; /* Below player bar, above main content */
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s;
+  visibility: hidden;
+}
+
+.nim-queue-panel.open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+
+
+.nim-queue-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nim-queue-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.nim-queue-close {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+}
+
+.nim-queue-close:hover {
+  color: var(--text-primary);
+}
+
+.nim-queue-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0;
+}
+
+.nim-queue-section {
+  margin-bottom: 2rem;
+}
+
+.nim-queue-section h3 {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 1rem 1.5rem;
+}
+
+.nim-queue-empty {
+  padding: 0 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.nim-queue-track {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  transition: background-color var(--transition-fast);
+  cursor: pointer;
+}
+
+.nim-queue-track:hover {
+  background-color: var(--bg-elevated);
+}
+
+.nim-queue-track.active {
+  background-color: rgba(249, 115, 22, 0.1);
+}
+
+.nim-queue-track-cover {
+  width: 40px;
+  height: 40px;
+  background-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  margin-right: 1rem;
+  flex-shrink: 0;
+}
+
+.nim-queue-track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.nim-queue-track-title {
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nim-queue-track.active .nim-queue-track-title {
+  color: var(--accent-primary);
+}
+
+.nim-queue-track-artist {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.nim-queue-track-icon {
+  color: var(--accent-primary);
+  margin-left: 0.5rem;
+}
+
+.autodj-toggle {
+  background: var(--surface-hover);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  border-radius: 20px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.autodj-toggle:hover {
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+}
+
+.autodj-toggle.active {
+  background: rgba(249, 115, 22, 0.15); /* Soft orange */
+  border-color: rgba(249, 115, 22, 0.3);
+  color: #f97316; /* Tailwind orange-500 */
+}
+
+.autodj-toggle.active:hover {
+  background: rgba(249, 115, 22, 0.25);
+}

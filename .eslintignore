@@ -1,0 +1,10 @@
+node_modules
+build
+dist
+.next
+.nuxt
+.output
+.vite
+coverage
+.pnp
+.pnp.js

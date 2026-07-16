@@ -1,0 +1,126 @@
+.nim-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.nim-tab {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.nim-tab:hover {
+  color: var(--text-primary);
+}
+
+.nim-tab.active {
+  color: var(--text-primary);
+}
+
+.nim-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--accent-primary);
+  border-radius: 2px;
+}
+
+.nim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+
+.nim-grid-card {
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  position: relative;
+}
+
+.nim-grid-card:hover {
+  background-color: var(--bg-elevated);
+  transform: translateY(-4px);
+}
+
+.nim-card-image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1/1;
+  margin-bottom: 1rem;
+}
+
+.nim-card-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+
+
+.nim-grid-card:hover .nim-card-play-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.nim-grid-card.artist-card .nim-card-image-placeholder {
+  border-radius: 50%;
+}
+
+.nim-card-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 0.25rem;
+}
+
+.nim-card-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.nim-card-menu-btn {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+  padding: 4px;
+}
+
+.nim-grid-card:hover .nim-card-menu-btn {
+  opacity: 1;
+}
+
+.nim-card-menu-btn:hover {
+  color: var(--text-primary);
+}

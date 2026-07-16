@@ -1,0 +1,168 @@
+.nim-back-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: rgba(0,0,0,0.2);
+  transition: all var(--transition-fast);
+}
+
+.nim-back-btn:hover {
+  background-color: rgba(255,255,255,0.1);
+  color: var(--text-primary);
+}
+
+.album-header {
+  position: relative; /* override sticky from nim-header */
+  padding-bottom: 1rem;
+}
+
+.album-header-content {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-end;
+}
+
+.album-cover-large {
+  width: 232px;
+  height: 232px;
+  background-color: var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.album-info h2 {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 0.5rem 0;
+  color: var(--text-secondary);
+}
+
+.album-info h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  margin: 0 0 1rem 0;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+}
+
+.album-info p {
+  color: var(--text-secondary);
+  font-weight: 500;
+  margin: 0;
+}
+
+.album-actions {
+  padding: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.nim-play-all-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--accent-primary);
+  color: var(--bg-base);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+  box-shadow: 0 8px 16px var(--accent-glow);
+}
+
+.nim-play-all-btn:hover {
+  transform: scale(1.05);
+  background-color: var(--accent-hover);
+}
+
+.track-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.track-list-header {
+  display: flex;
+  padding: 0.5rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.track-row {
+  display: flex;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  align-items: center;
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast);
+}
+
+.track-row:hover {
+  background-color: rgba(255,255,255,0.05);
+  color: var(--text-primary);
+}
+
+.col-hash {
+  width: 48px;
+  text-align: right;
+  padding-right: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.col-title {
+  flex: 1;
+}
+
+.track-name {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.col-duration {
+  width: 64px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mt-8 {
+  margin-top: 2rem;
+}
+
+.col-actions {
+  width: 32px;
+  display: flex;
+  justify-content: flex-end;
+  padding-left: 0.5rem;
+}
+
+.nim-track-menu-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color var(--transition-fast);
+  padding: 4px;
+}
+
+.nim-track-menu-btn:hover {
+  color: var(--text-primary);
+}

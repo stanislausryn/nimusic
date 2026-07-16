@@ -1,0 +1,175 @@
+.devices-panel-container {
+  position: absolute;
+  bottom: 80px;
+  right: 20px;
+  width: 300px;
+  background-color: var(--bg-surface);
+  border-radius: 12px;
+  box-shadow: 0 16px 24px rgba(0, 0, 0, 0.4), 0 6px 8px rgba(0, 0, 0, 0.2);
+  padding: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.devices-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.devices-panel-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.devices-loading {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 24px 0;
+}
+
+.devices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.devices-panel-container .device-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: none;
+  border: none;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-primary);
+  transition: background-color 0.2s;
+}
+
+.devices-panel-container .device-item:hover {
+  background-color: var(--bg-elevated);
+}
+
+.devices-panel-container .device-item.active {
+  color: var(--primary);
+}
+
+.devices-panel-container .device-item.active:hover {
+  background-color: transparent;
+  cursor: default;
+}
+
+.devices-panel-container .device-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.devices-panel-container .device-item.active .device-icon {
+  color: var(--primary);
+}
+
+.devices-panel-container .device-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.devices-panel-container .device-name {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.devices-panel-container .device-status {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.devices-panel-container .device-item.active .device-status {
+  color: var(--primary);
+}
+
+/* Sync Modes */
+.sync-mode-section {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bg-hover);
+}
+
+.sync-mode-section h4 {
+  margin: 0 0 12px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.mode-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--bg-surface);
+  border: 1px solid transparent;
+  color: var(--text-secondary);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.mode-btn:hover {
+  background: var(--bg-hover);
+  color: white;
+}
+
+.mode-btn.active {
+  background: rgba(30, 215, 96, 0.1);
+  color: var(--primary);
+  border-color: rgba(30, 215, 96, 0.3);
+}
+
+/* Device Active Indicator Glow */
+.device-item.active {
+  position: relative;
+  background: rgba(30, 215, 96, 0.05);
+  border: 1px solid rgba(30, 215, 96, 0.2);
+}
+
+.device-active-indicator {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+}
+
+.pulsing-radio {
+  animation: pulse-radio 2s infinite ease-in-out;
+}
+
+@keyframes pulse-radio {
+  0% { transform: scale(1); opacity: 0.7; filter: drop-shadow(0 0 2px var(--primary)); }
+  50% { transform: scale(1.15); opacity: 1; filter: drop-shadow(0 0 8px var(--primary)); }
+  100% { transform: scale(1); opacity: 0.7; filter: drop-shadow(0 0 2px var(--primary)); }
+}

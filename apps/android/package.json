@@ -1,0 +1,18 @@
+{
+  "name": "@nimusic/android",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "echo \"Android dev not implemented yet\"",
+    "build": "echo \"Android build not implemented yet\"",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --ext .ts,.tsx"
+  },
+  "dependencies": {
+    "@nimusic/shared": "workspace:*",
+    "@nimusic/types": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

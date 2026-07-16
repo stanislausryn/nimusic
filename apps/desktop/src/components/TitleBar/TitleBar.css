@@ -1,0 +1,78 @@
+.nim-titlebar {
+  height: 36px;
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  /* Very subtle separation line */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(11, 11, 13, 0.4);
+}
+
+.nim-titlebar-icon-container {
+  width: 135px; /* Same width as controls to keep title centered */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding-left: 1rem;
+}
+
+.nim-titlebar-app-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.nim-titlebar-icon {
+  color: var(--accent-primary);
+}
+
+.nim-titlebar-text {
+  flex: 1;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.nim-titlebar-controls {
+  display: flex;
+  height: 100%;
+}
+
+.nim-titlebar-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  width: 45px;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.nim-titlebar-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.nim-titlebar-close:hover {
+  background-color: #E81123;
+  color: white;
+}

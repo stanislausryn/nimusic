@@ -1,0 +1,78 @@
+.nim-select-container {
+  position: relative;
+  display: inline-block;
+  font-family: inherit;
+}
+
+.nim-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-default);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  cursor: pointer;
+  outline: none;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.nim-select-trigger:hover {
+  border-color: var(--border-hover, #666);
+}
+
+.nim-select-trigger.open {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+.nim-select-icon {
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+.nim-select-icon.open {
+  transform: rotate(180deg);
+}
+
+.nim-select-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 100%;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.nim-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-align: left;
+  transition: background 0.1s;
+}
+
+.nim-select-option:hover {
+  background: var(--bg-hover);
+}
+
+.nim-select-option.selected {
+  background: var(--bg-hover);
+  color: var(--accent-primary);
+}

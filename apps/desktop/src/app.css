@@ -1,0 +1,383 @@
+/* Global CSS for the Desktop App */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  max-width: 100vw;
+  /* Make body transparent so Tauri can render rounded corners if configured */
+  background: transparent; 
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  max-width: 100vw;
+}
+
+/* Remove number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* ----------------------------------------
+   Custom Scrollbar
+---------------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--surface-hover);
+  border-radius: 5px;
+  border: 2px solid var(--bg-default);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+.nim-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nim-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.nim-card-play-overlay {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  background-color: var(--accent-primary);
+  color: #000 !important;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.nim-card-play-overlay svg {
+  fill: #000 !important;
+  stroke: #000 !important;
+}
+
+.nim-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.nim-card p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* ----------------------------------------
+   Context Menu
+---------------------------------------- */
+.nim-context-menu {
+  position: fixed;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  padding: 0.25rem 0;
+  min-width: 160px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ----------------------------------------
+   Tracks Table Layout
+---------------------------------------- */
+.nim-tracks-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.nim-tracks-table th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nim-tracks-table td {
+  padding: 0.75rem 1rem;
+  vertical-align: middle;
+}
+
+.nim-tracks-table tr {
+  border-radius: var(--radius-sm);
+  transition: background-color 0.2s;
+  cursor: pointer;
+}
+
+.nim-tracks-table tr:hover {
+  background-color: rgba(255,255,255,0.05);
+}
+
+.nim-tracks-table tr:hover td {
+  border-radius: 0;
+}
+
+.nim-tracks-table tr:hover td:first-child {
+  border-top-left-radius: var(--radius-sm);
+  border-bottom-left-radius: var(--radius-sm);
+}
+.nim-tracks-table tr:hover td:last-child {
+  border-top-right-radius: var(--radius-sm);
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.nim-track-index-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+}
+
+.nim-track-index {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.nim-track-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  opacity: 0;
+  cursor: pointer;
+}
+
+.nim-tracks-table tr:hover .nim-track-index {
+  opacity: 0;
+}
+
+.nim-tracks-table tr:hover .nim-track-play-btn {
+  opacity: 1;
+}
+
+.nim-track-title-col {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nim-track-thumb {
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  background-color: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.nim-track-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.nim-track-title {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+
+.nim-track-artist, .nim-track-album {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nim-track-album:hover, .nim-track-artist:hover {
+  text-decoration: underline;
+  color: var(--text-primary);
+}
+
+.nim-context-menu-items {
+  padding: 0.25rem 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.nim-context-menu-item {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.nim-context-menu-item:hover {
+  background-color: var(--surface-hover);
+}
+
+.nim-context-menu-icon {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nim-context-menu-divider {
+  height: 1px;
+  background-color: var(--border-subtle);
+  margin: 0.25rem 0;
+}
+
+.nim-context-menu-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.nim-context-menu-header-img {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  background-size: cover;
+  background-position: center;
+  flex-shrink: 0;
+}
+
+.nim-context-menu-header-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.nim-context-menu-title {
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nim-context-menu-subtitle {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-row .track-index {
+  display: block;
+}
+
+.track-row .track-play-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.track-row:not(.editing):hover .track-index {
+  display: none;
+}
+
+.track-row:not(.editing):hover .track-play-btn {
+  display: flex;
+}
+
+.nim-card-menu-btn {
+  position: absolute;
+  bottom: 0.75rem;
+  right: 0.75rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+  padding: 4px;
+}
+
+.nim-grid-card:hover .nim-card-menu-btn,
+.genre-card:hover .nim-card-menu-btn {
+  opacity: 1;
+}
+
+.nim-card-menu-btn:hover {
+  color: var(--text-primary);
+}
+
+.clickable-name {
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.clickable-name:hover {
+  text-decoration: underline;
+  color: var(--text-primary);
+}
