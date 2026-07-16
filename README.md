@@ -52,8 +52,11 @@ PORT=3000
 
 # Secret for authentication (change this!)
 JWT_SECRET=super-secret-default-key-change-in-production
+
+#Music Directory
+MUSIC_DIRECTORIES=/path/to/your/music
 ```
-# 
+
 
 3. Start the services:
 ```bash
